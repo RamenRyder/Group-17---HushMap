@@ -59,3 +59,23 @@ The component produces three numerical features:
 The three numerical outputs will be supplied to the integrated noise prediction model alongside the features produced by the other components:
 
 - Road Proximity
+- Vegetation Cover
+- Population Density
+
+The Building Density component is responsible only for extracting building-related features. It does not independently predict the environmental noise score.
+
+## Development Status
+
+**Completed:**
+- Initial project setup and directory structure.
+- Loaded Colombo building footprint dataset containing 236,818 records.
+- Validated building geometries (no missing, empty, or invalid geometries detected).
+- Converted building data to EPSG:32644.
+- Successfully tested 100-metre buffer generation.
+- Successfully calculated building count, building coverage, and building density for an initial test location.
+
+**Next Steps:**
+- Test calculations across multiple geographical locations.
+- Develop a reusable building density calculation function.
+- Integrate the component into the main HushMap application.
+- Prepare the component outputs for integration with the noise prediction model.
