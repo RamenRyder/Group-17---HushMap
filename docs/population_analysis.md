@@ -4,11 +4,19 @@
 
 \## 1. Overview
 
+
+
 This work focuses on preparing population data for the HushMap project. The analysis uses the WorldPop 2025 population dataset for Colombo District, Sri Lanka.
 
 
 
+The main objective is to calculate population density and prepare population data for further spatial analysis and model development.
+
+
+
 \## 2. Data Sources
+
+
 
 \- Population Dataset: WorldPop 2025
 
@@ -20,21 +28,25 @@ This work focuses on preparing population data for the HushMap project. The anal
 
 \## 3. Data Processing
 
+
+
 1\. Downloaded the WorldPop 2025 population raster.
 
 2\. Selected the Colombo District administrative boundary.
 
 3\. Clipped the population raster using the Colombo District boundary.
 
-4\. Calculated the total population of the district.
+4\. Calculated the district-level population total.
 
 5\. Calculated the district area in square kilometres.
 
 6\. Created a 100m × 100m grid.
 
-7\. Extracted population values for each grid cell.
+7\. Extracted population values for each grid cell using zonal statistics.
 
 8\. Calculated population density for each grid cell.
+
+9\. Exported the processed data into GeoPackage and CSV formats.
 
 
 
@@ -62,7 +74,7 @@ Unit: People per square kilometre (people/km²).
 
 \- Area: 687.82 km²
 
-\- Population Density: 3,246.26 people/km²
+\- Population Density: 3,246.27 people/km²
 
 
 
@@ -70,7 +82,13 @@ Unit: People per square kilometre (people/km²).
 
 
 
+The following files are generated for the Population Density component:
+
+
+
 \- colombo\_district.gpkg
+
+\- colombo\_population\_2025.tif
 
 \- colombo\_population\_summary.csv
 
@@ -82,60 +100,39 @@ Unit: People per square kilometre (people/km²).
 
 
 
-\## 7. Data Source Attribution
+\## 7. Python Implementation
 
 
 
-Population data source: WorldPop 2025.
+The population processing workflow is implemented in:
 
 
 
-License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+`src/population/population\_density.py`
 
 
 
-DOI: 10.5258/SOTON/WP00839
+The Python script uses the following libraries:
 
 
 
-\## 8. Validation
+\- GeoPandas: Reading and processing spatial datasets.
+
+\- Rasterio: Reading population raster data.
+
+\- Pandas: Managing tabular data and exporting CSV files.
+
+\- ExactExtract: Extracting population values from raster data using grid polygons.
 
 
 
-The grid contains 70,036 cells. Missing attribute values and invalid geometries were checked.
+\### Processing Steps
 
 
 
-The district-level population total and grid-level population total show a difference and require further validation.
+1\. Loads the population raster and spatial grid.
 
+2\. Reads the raster coordinate reference system.
 
-### 8.1 Detailed Validation Results
-
-- Total grid cells: 70,036
-- CRS: EPSG:32644
-- Unique Grid IDs: 70,036
-- Missing values: 0
-- Duplicate Grid IDs: 0
-- Empty geometries: 0
-- Invalid geometries: 0
-- Negative population values: 0
-- Negative population density values: 0
-- Zero or negative area values: 0
-- Infinite values: 0
-- Population density calculation: Verified
-- CSV and GPKG record counts: Matched
-- CSV and GPKG population totals: Matched
-
-### 8.2 Population Total Comparison
-
-- District population total: 2,232,843
-- Grid population total: 2,229,460.48
-- Difference: 3,382.52
-- Percentage difference: Approximately 0.15%
-
-The population difference requires further investigation.
-
-### 8.3 Validation Conclusion
-
-The main data, geometry, and calculation checks were successful. However, the difference between district-level and grid-level population totals remains a limitation that requires further investigation.
+3\. Reprojects the grid to match
 
