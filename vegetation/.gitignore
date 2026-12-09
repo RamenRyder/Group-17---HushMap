@@ -1,0 +1,6 @@
+# Large raster files - share via Google Drive, not GitHub
+*.tif
+*.tiff
+__pycache__/
+.venv/
+.ipynb_checkpoints/
