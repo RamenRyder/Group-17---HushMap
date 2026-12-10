@@ -1,0 +1,16 @@
+location_id,buffer_m,mean_ndvi,veg_coverage_pct,max_ndvi,std_ndvi
+park_viharamahadevi,100,0.5241,87.62,0.7064,0.1442
+park_viharamahadevi,250,0.4417,71.71,0.7452,0.2004
+park_viharamahadevi,500,0.3373,49.79,0.7813,0.2077
+galle_face_green,100,0.1167,8.39,0.5241,0.1123
+galle_face_green,250,0.2022,27.4,0.7253,0.1749
+galle_face_green,500,0.1813,27.27,0.8191,0.2122
+fort_dense_urban,100,0.1039,4.75,0.5825,0.0923
+fort_dense_urban,250,0.1868,20.56,0.7646,0.181
+fort_dense_urban,500,0.1911,20.58,0.814,0.1779
+independence_square,100,0.3362,49.84,0.7293,0.1598
+independence_square,250,0.4015,65.17,0.7681,0.1816
+independence_square,500,0.4069,67.77,0.7834,0.1831
+kotte_residential,100,-0.0075,0.63,0.325,0.1023
+kotte_residential,250,0.1138,22.34,0.7883,0.255
+kotte_residential,500,0.3397,55.55,0.8333,0.3043
