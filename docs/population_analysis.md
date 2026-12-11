@@ -1,138 +1,60 @@
-\# Colombo District Population Density Analysis
+\\4. Extracts population values for each grid cell using ExactExtract.
 
+5\. Calculates the area of each grid cell in square kilometres.
 
+6\. Calculates population density for each grid cell.
 
-\## 1. Overview
+7\. Validates missing values, duplicate Grid IDs and invalid geometries.
 
+8\. Exports the processed population grid into GeoPackage and CSV formats.
 
 
-This work focuses on preparing population data for the HushMap project. The analysis uses the WorldPop 2025 population dataset for Colombo District, Sri Lanka.
 
+\## 8. Validation Results
 
 
-The main objective is to calculate population density and prepare population data for further spatial analysis and model development.
 
+\- Total grid cells: 70,036
 
+\- Missing values: 0
 
-\## 2. Data Sources
+\- Duplicate Grid IDs: 0
 
+\- Invalid geometries: 0
 
+\- Grid population total: 2,229,460.48
 
-\- Population Dataset: WorldPop 2025
+\- Raster population total: 2,232,843
 
-\- Administrative Boundary: Sri Lanka Admin Level 2
+\- Population difference: 3,382.52 (approximately 0.15%)
 
-\- Study Area: Colombo District
 
 
+The small difference between the raster population total and the sum of grid-level population values is retained and documented for transparency.
 
-\## 3. Data Processing
 
 
+\## 9. Visualization
 
-1\. Downloaded the WorldPop 2025 population raster.
 
-2\. Selected the Colombo District administrative boundary.
 
-3\. Clipped the population raster using the Colombo District boundary.
+The population density component generates the following visualizations:
 
-4\. Calculated the district-level population total.
 
-5\. Calculated the district area in square kilometres.
 
-6\. Created a 100m × 100m grid.
+\- Population density map: `docs/images/population\_density\_map.png`
 
-7\. Extracted population values for each grid cell using zonal statistics.
+\- Population density distribution chart: `docs/images/population\_density\_distribution.png`
 
-8\. Calculated population density for each grid cell.
 
-9\. Exported the processed data into GeoPackage and CSV formats.
 
+The distribution chart contains five categories: Zero, Low, Medium, High and Very High.
 
 
-\## 4. Population Density Formula
 
+\## 10. Future Work
 
 
-Population Density = Population / Area
 
-
-
-Unit: People per square kilometre (people/km²).
-
-
-
-\## 5. District-Level Results
-
-
-
-\- District: Colombo
-
-\- Year: 2025
-
-\- Total Population: 2,232,843
-
-\- Area: 687.82 km²
-
-\- Population Density: 3,246.27 people/km²
-
-
-
-\## 6. Output Files
-
-
-
-The following files are generated for the Population Density component:
-
-
-
-\- colombo\_district.gpkg
-
-\- colombo\_population\_2025.tif
-
-\- colombo\_population\_summary.csv
-
-\- colombo\_100m\_grid.gpkg
-
-\- colombo\_population\_grid.gpkg
-
-\- colombo\_population\_grid.csv
-
-
-
-\## 7. Python Implementation
-
-
-
-The population processing workflow is implemented in:
-
-
-
-`src/population/population\_density.py`
-
-
-
-The Python script uses the following libraries:
-
-
-
-\- GeoPandas: Reading and processing spatial datasets.
-
-\- Rasterio: Reading population raster data.
-
-\- Pandas: Managing tabular data and exporting CSV files.
-
-\- ExactExtract: Extracting population values from raster data using grid polygons.
-
-
-
-\### Processing Steps
-
-
-
-1\. Loads the population raster and spatial grid.
-
-2\. Reads the raster coordinate reference system.
-
-3\. Reprojects the grid to match
+The prepared population density data can be integrated with noise measurement data in future HushMap analysis and model development.
 
